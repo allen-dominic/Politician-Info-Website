@@ -1,7 +1,6 @@
 <?php
 require_once __DIR__ . '/laceSession.php';
 startLaceSession();
-require_once __DIR__ . '/laceDatabase.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
@@ -23,7 +22,7 @@ try {
     $rows = laceRows_SELECT(
         $db,
         'SELECT user_id, username, user_password, role, status
-         FROM users WHERE username = ? OR email = ? LIMIT 1',
+            FROM users WHERE username = ? OR email = ? LIMIT 1',
         [$login, $login]
     );
     $db->close();

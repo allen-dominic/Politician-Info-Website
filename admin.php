@@ -16,6 +16,7 @@ if (($_SESSION['role'] ?? null) !== 'admin') {
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="adminStyles.css">
     <script src="adminNav.js" defer></script>
+    <script src="adminDashboard.js" defer></script>
 </head>
 <body class="admin-auth-pending" data-admin-protected="true">
     <header class="site-header">
@@ -47,10 +48,10 @@ if (($_SESSION['role'] ?? null) !== 'admin') {
                     </thead>
                     <tbody>
                         <tr>
-                            <td>0</td>
-                            <td>0</td>
-                            <td>0</td>
-                            <td>0</td>
+                            <td id="metricTotalUsers">-</td>
+                            <td id="metricOpenTickets">-</td>
+                            <td id="metricPendingEscalations">-</td>
+                            <td id="metricActiveModerators">-</td>
                         </tr>
                     </tbody>
                 </table>
@@ -59,23 +60,50 @@ if (($_SESSION['role'] ?? null) !== 'admin') {
 
         <section id="adminUserManagement" aria-labelledby="users-title">
             <h2 id="users-title">User Management</h2>
-            <button type="button" onclick="handleCreateUserClick()">+ Create User</button>
-            <input type="search" aria-label="Search users" placeholder="Search users by name, email, or username">
+            <label class="visually-hidden" for="userSearch">Search users</label>
+            <input id="userSearch" type="search" aria-label="Search users" placeholder="Search users by name, email, or username">
             <div id="userFilters">
-                <select aria-label="Filter by role">
-                    <option value="" selected disabled>All Roles</option>
+                <select id="userRoleFilter" aria-label="Filter by role">
+                    <option value="">All Roles</option>
                 </select>
-                <select aria-label="Filter by status">
-                    <option value="" selected disabled>Select Status</option>
+                <select id="userStatusFilter" aria-label="Filter by status">
+                    <option value="">All Statuses</option>
                 </select>
-                <select aria-label="Filter by time">
-                    <option value="" selected disabled>Select Time</option>
-                </select>
-                <button type="button" onclick="resetFilters()">Reset Filters</button>
+                <button id="resetUserFilters" type="button">Reset Filters</button>
             </div>
+            <p id="userManagementMessage" class="admin-message" role="status" aria-live="polite"></p>
             <div id="userTable" aria-live="polite"></div>
-            <button type="button" aria-label="Previous user page" onclick="filterPageBack()">&lt;</button>
-            <button type="button" aria-label="Next user page" onclick="filterPageForward()">&gt;</button>
+            <div class="user-pagination">
+                <button id="userPageBack" type="button" aria-label="Previous user page">&lt;</button>
+                <span id="userPageLabel" aria-live="polite"></span>
+                <button id="userPageForward" type="button" aria-label="Next user page">&gt;</button>
+            </div>
+            <form id="userEditor" class="user-editor" hidden>
+                <h3 id="userEditorTitle">Edit user</h3>
+                <input type="hidden" name="user_id">
+                <label>Username
+                    <input name="username" minlength="3" maxlength="50" required>
+                </label>
+                <label>Email
+                    <input name="email" type="email" maxlength="254" required>
+                </label>
+                <label>Role
+                    <select name="role" required></select>
+                </label>
+                <label>Status
+                    <select name="status" required></select>
+                </label>
+                <label>State code
+                    <input name="state" minlength="2" maxlength="2" pattern="[A-Za-z]{2}" placeholder="CA" required>
+                </label>
+                <label>District
+                    <input name="district" type="number" min="0" max="60" required>
+                </label>
+                <div class="user-editor-actions">
+                    <button type="submit">Save changes</button>
+                    <button id="cancelUserEdit" type="button">Cancel</button>
+                </div>
+            </form>
         </section>
 
         <section id="adminTechnicalReports" aria-labelledby="reports-title">

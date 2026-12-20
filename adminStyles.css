@@ -199,6 +199,69 @@ select {
     white-space: nowrap;
 }
 
+.admin-message {
+    grid-column: 1 / -1;
+    min-height: 1.25em;
+    margin: 0;
+    color: DarkSlateGray;
+    font-size: 0.9rem;
+}
+
+.admin-message.is-error {
+    color: Firebrick;
+}
+
+.user-pagination {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.user-pagination span {
+    color: DimGray;
+    font-size: 0.85rem;
+}
+
+.user-editor {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid Silver;
+    border-radius: 6px;
+    background-color: AliceBlue;
+}
+
+.user-editor[hidden] {
+    display: none;
+}
+
+.user-editor h3,
+.user-editor-actions {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.user-editor label {
+    display: grid;
+    gap: 5px;
+    color: DarkSlateGray;
+    font-size: 0.88rem;
+}
+
+.user-editor-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.user-editor-actions button:last-child {
+    border-color: DimGray;
+    background-color: DimGray;
+}
+
 #adminTechnicalReports > ul,
 #moderatorEscalations > ul {
     display: flex;
@@ -388,6 +451,15 @@ select {
 
     #userFilters button {
         flex: 1 0 100%;
+    }
+
+    .user-editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .user-editor h3,
+    .user-editor-actions {
+        grid-column: 1;
     }
 
     #siteLogsAndActivity {
